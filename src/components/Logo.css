@@ -1,0 +1,36 @@
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo__title {
+  margin: 0;
+  font-family: var(--font-anton);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--color-neon);
+  filter: drop-shadow(0 0 3px var(--color-neon-shadow))
+    drop-shadow(0 0 11px rgb(255 59 69 / 60%));
+}
+
+.logo--large .logo__title {
+  font-size: 100px;
+}
+
+.logo--small .logo__title {
+  font-size: 50px;
+  -webkit-text-stroke-width: 1.5px;
+}
+
+.logo__sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  color: #ffd99a;
+  letter-spacing: 0.35em;
+  font-size: 11px;
+  filter: drop-shadow(0 0 4px rgba(255, 195, 90, 0.6));
+}

@@ -1,0 +1,15 @@
+:root {
+  --color-navy: #0d1430;
+  --color-paper: #f2e4c4;
+  --color-ink: #2a1a12;
+  --color-red: #b3262b;
+  --color-amber: #ffc35a;
+  --color-neon: #ff5a5f;
+  --color-neon-shadow: #ff3b45;
+  --color-bg-top: #141d42;
+  --color-bg-bottom: #070b1c;
+  --font-anton: "Anton", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --font-kaisei: "Kaisei Decol", serif;
+  --font-zen: "Zen Maru Gothic", sans-serif;
+}
