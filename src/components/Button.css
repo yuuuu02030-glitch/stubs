@@ -1,0 +1,42 @@
+.button {
+  display: inline-flex;
+  align-items: flex-end;
+  line-height: 1;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.button__label {
+  font-family: var(--font-anton);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+
+.button__sub {
+  font-family: var(--font-kaku);
+  font-size: 12px;
+}
+
+.button--primary {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+.button--danger {
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+.button--ghost {
+  background: none;
+  border: 1.5px solid var(--color-beige);
+  color: var(--color-brown);
+}

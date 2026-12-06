@@ -10,5 +10,5 @@ body {
   min-height: 100vh;
   background: linear-gradient(var(--color-bg-top), var(--color-bg-bottom));
   color: var(--color-paper);
-  font-family: var(--font-zen);
+  font-family: var(--font-kaku);
 }
