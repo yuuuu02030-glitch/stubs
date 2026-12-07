@@ -1,0 +1,30 @@
+export const sampleStubs = [
+  {
+    id: 1,
+    status: "watched",
+    title: "ネオンの街",
+    title_en: "NEON CITY",
+    poster_url: "",
+    watched_on: "2026-12-07",
+    theater: "IMAX",
+    rating: 4,
+  },
+  {
+    id: 2,
+    status: "watchlist",
+    title: "冬の終わりに",
+    title_en: "END OF WINTER",
+    poster_url: "",
+    release_date: "2026-12-20",
+  },
+  {
+    id: 3,
+    status: "watched",
+    title: "真夜中の上映",
+    title_en: "MIDNIGHT SHOW",
+    poster_url: "",
+    watched_on: "2026-11-30",
+    theater: "",
+    rating: 5,
+  },
+];
