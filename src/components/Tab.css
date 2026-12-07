@@ -1,0 +1,38 @@
+.tab {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 0 0 4px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.tab:hover {
+  color: var(--color-paper);
+}
+
+.tab--active {
+  color: var(--color-amber);
+  border-bottom-color: var(--color-amber);
+}
+
+.tab__label {
+  font-family: var(--font-anton);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+
+.tab__sub {
+  font-family: var(--font-kaku);
+  font-size: 13px;
+}
+
+.tab__count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
