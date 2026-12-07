@@ -1,0 +1,30 @@
+.rating {
+  display: flex;
+  gap: 2px;
+}
+
+.rating__star {
+  padding: 0;
+  border: none;
+  background: none;
+  line-height: 1;
+  color: var(--color-beige);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+
+.rating__star--on {
+  color: var(--color-red);
+}
+
+.rating__star:hover {
+  transform: scale(1.15);
+}
+
+.rating__star:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

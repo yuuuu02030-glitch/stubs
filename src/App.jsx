@@ -3,6 +3,8 @@ import Logo from "./components/Logo";
 import Button from "./components/Button";
 import Stub from "./components/Stub";
 import Tab from "./components/Tab";
+import Input from "./components/Input";
+import Rating from "./components/Rating";
 
 const sampleStubs = [
   {
@@ -37,6 +39,9 @@ const sampleStubs = [
 
 function App() {
   const [tab, setTab] = useState("watched");
+  const [date, setDate] = useState("");
+  const [memo, setMemo] = useState("");
+  const [rating, setRating] = useState(0);
 
   const watched = sampleStubs.filter((stub) => stub.status === "watched");
   const watchlist = sampleStubs.filter((stub) => stub.status === "watchlist");
@@ -81,6 +86,40 @@ function App() {
             />
           ))}
         </div>
+      </div>
+
+      <div
+        style={{
+          display: "grid",
+          gap: "16px",
+          width: "480px",
+          marginTop: "40px",
+          padding: "20px",
+          background: "var(--color-paper)",
+          borderRadius: "8px",
+        }}
+      >
+        <Input
+          id="date"
+          label="DATE"
+          sub="観た日"
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+        />
+        <Input
+          id="memo"
+          label="MEMO"
+          sub="メモ"
+          multiline
+          placeholder="感想を書く"
+          value={memo}
+          onChange={(e) => setMemo(e.target.value)}
+        />
+        <Rating value={rating} onChange={setRating} />
+        <p style={{ color: "var(--color-ink)" }}>
+          {date} / {memo} / {rating}点
+        </p>
       </div>
     </>
   );

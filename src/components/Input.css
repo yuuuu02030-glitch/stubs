@@ -1,0 +1,48 @@
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input__label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  color: var(--color-brown);
+}
+
+.input__sub {
+  font-family: var(--font-kaku);
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+.input__field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--color-beige);
+  border-radius: 6px;
+  background: var(--color-input-bg);
+  color: var(--color-ink);
+  font-family: var(--font-kaku);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.input__field::placeholder {
+  color: var(--color-placeholder);
+}
+
+.input__field:focus {
+  outline: none;
+  border-color: var(--color-red);
+  box-shadow: 0 0 0 0.5px var(--color-red);
+}
+
+textarea.input__field {
+  min-height: 80px;
+  resize: vertical;
+}
