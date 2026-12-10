@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./pages/Login";
 import Detail from "./pages/Detail";
@@ -8,12 +8,19 @@ import StubForm from "./pages/StubForm";
 import { sampleStubs } from "./data/sampleStubs";
 
 function App() {
-  const [stubs, setStubs] = useState(sampleStubs);
+  const [stubs, setStubs] = useState(() => {
+    const saved = localStorage.getItem("stubs");
+    return saved ? JSON.parse(saved) : sampleStubs;
+  });
 
   const addStub = (newStub) => {
     const stubWithId = { id: crypto.randomUUID(), ...newStub };
     setStubs([...stubs, stubWithId]);
   };
+
+  useEffect(() => {
+    localStorage.setItem("stubs", JSON.stringify(stubs));
+  }, [stubs]);
 
   return (
     <BrowserRouter>
