@@ -1,5 +1,6 @@
 .stub {
   display: flex;
+  position: relative;
   width: 420px;
   height: 180px;
   background: var(--color-paper);
@@ -94,6 +95,7 @@
 
 .stub__watched {
   display: flex;
+  position: relative;
   align-items: center;
   gap: 6px;
   padding: 10px 4px;
@@ -104,9 +106,21 @@
   font-family: var(--font-anton);
   font-size: 22px;
   cursor: pointer;
+  z-index: 1;
 }
 
 .stub__watched-sub {
   font-family: var(--font-kaku);
   font-size: 13px;
+}
+
+.stub__link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.stub__link::after {
+  position: absolute;
+  content: "";
+  inset: 0;
 }

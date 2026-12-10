@@ -1,5 +1,5 @@
 import { sampleStubs } from "../data/sampleStubs";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Stub from "../components/Stub";
 import Tab from "../components/Tab";
 import Logo from "../components/Logo";
@@ -48,13 +48,12 @@ function List() {
 
         <div style={{ display: "grid", gap: "20px" }}>
           {shown.map((stub, index) => (
-            <Link key={stub.id} to={`/stubs/${stub.id}`}>
-              <Stub
-                stub={stub}
-                number={index + 1}
-                onWatched={() => alert("観た！")}
-              />
-            </Link>
+            <Stub
+              key={stub.id}
+              stub={stub}
+              number={index + 1}
+              onWatched={() => alert("WATCHED(観た)に変更しました")}
+            />
           ))}
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Stub.css";
 
 function Stub({ stub, number, onWatched }) {
@@ -13,7 +14,11 @@ function Stub({ stub, number, onWatched }) {
 
       <div className="stub__body">
         <p className="stub__label">{isWatched ? "ADMIT ONE" : "COMING SOON"}</p>
-        <h2 className="stub__title">{stub.title}</h2>
+        <h2 className="stub__title">
+          <Link className="stub__link" to={`/stubs/${stub.id}`}>
+            {stub.title}
+          </Link>
+        </h2>
         {stub.title_en && <p className="stub__title-en">{stub.title_en}</p>}
         {isWatched && (
           <p className="stub__rating" aria-label={`5点中${stub.rating}点`}>
