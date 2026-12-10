@@ -1,17 +1,26 @@
+import { useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./pages/Login";
 import Detail from "./pages/Detail";
 import List from "./pages/List";
 import Stats from "./pages/Stats";
 import StubForm from "./pages/StubForm";
+import { sampleStubs } from "./data/sampleStubs";
 
 function App() {
+  const [stubs, setStubs] = useState(sampleStubs);
+
+  const addStub = (newStub) => {
+    const stubWithId = { id: crypto.randomUUID(), ...newStub };
+    setStubs([...stubs, stubWithId]);
+  };
+
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/" element={<List />} />
-        <Route path="/new" element={<StubForm />} />
+        <Route path="/" element={<List stubs={stubs} />} />
+        <Route path="/new" element={<StubForm onAdd={addStub} />} />
         <Route path="/stubs/:id" element={<Detail />} />
         <Route path="/stubs/:id/edit" element={<StubForm />} />
         <Route path="/stats" element={<Stats />} />

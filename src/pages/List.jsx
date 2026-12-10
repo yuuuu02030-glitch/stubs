@@ -1,17 +1,16 @@
-import { sampleStubs } from "../data/sampleStubs";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Stub from "../components/Stub";
 import Tab from "../components/Tab";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
 
-function List() {
+function List({ stubs }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const tab = searchParams.get("tab") || "watched";
-  const watched = sampleStubs.filter((stub) => stub.status === "watched");
-  const watchlist = sampleStubs.filter((stub) => stub.status === "watchlist");
+  const watched = stubs.filter((stub) => stub.status === "watched");
+  const watchlist = stubs.filter((stub) => stub.status === "watchlist");
   const shown = tab === "watched" ? watched : watchlist;
 
   const handleClick = () => {
