@@ -18,6 +18,10 @@ function App() {
     setStubs([...stubs, stubWithId]);
   };
 
+  const deleteStub = (id) => {
+    setStubs(stubs.filter((s) => s.id !== id));
+  };
+
   useEffect(() => {
     localStorage.setItem("stubs", JSON.stringify(stubs));
   }, [stubs]);
@@ -28,7 +32,10 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<List stubs={stubs} />} />
         <Route path="/new" element={<StubForm onAdd={addStub} />} />
-        <Route path="/stubs/:id" element={<Detail />} />
+        <Route
+          path="/stubs/:id"
+          element={<Detail stubs={stubs} onDelete={deleteStub} />}
+        />
         <Route path="/stubs/:id/edit" element={<StubForm />} />
         <Route path="/stats" element={<Stats />} />
       </Routes>

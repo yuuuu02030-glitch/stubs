@@ -1,6 +1,6 @@
 export const sampleStubs = [
   {
-    id: 1,
+    id: "1",
     status: "watched",
     title: "ネオンの街",
     title_en: "NEON CITY",
@@ -10,7 +10,7 @@ export const sampleStubs = [
     rating: 4,
   },
   {
-    id: 2,
+    id: "2",
     status: "watchlist",
     title: "冬の終わりに",
     title_en: "END OF WINTER",
@@ -18,7 +18,7 @@ export const sampleStubs = [
     release_date: "2026-12-20",
   },
   {
-    id: 3,
+    id: "3",
     status: "watched",
     title: "真夜中の上映",
     title_en: "MIDNIGHT SHOW",
