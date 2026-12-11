@@ -4,7 +4,7 @@ import Tab from "../components/Tab";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
 
-function List({ stubs }) {
+function List({ stubs, onUpdate }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -51,7 +51,14 @@ function List({ stubs }) {
               key={stub.id}
               stub={stub}
               number={index + 1}
-              onWatched={() => alert("WATCHED(観た)に変更しました")}
+              onWatched={() =>
+                onUpdate(stub.id, {
+                  status: "watched",
+                  watched_on: new Date()
+                    .toLocaleDateString("sv-SE")
+                    .slice(0, 10),
+                })
+              }
             />
           ))}
         </div>

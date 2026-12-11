@@ -22,6 +22,10 @@ function App() {
     setStubs(stubs.filter((s) => s.id !== id));
   };
 
+  const updateStub = (id, changes) => {
+    setStubs(stubs.map((s) => (s.id === id ? { ...s, ...changes } : s)));
+  };
+
   useEffect(() => {
     localStorage.setItem("stubs", JSON.stringify(stubs));
   }, [stubs]);
@@ -30,7 +34,10 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/" element={<List stubs={stubs} />} />
+        <Route
+          path="/"
+          element={<List stubs={stubs} onUpdate={updateStub} />}
+        />
         <Route path="/new" element={<StubForm onAdd={addStub} />} />
         <Route
           path="/stubs/:id"
