@@ -43,7 +43,10 @@ function App() {
           path="/stubs/:id"
           element={<Detail stubs={stubs} onDelete={deleteStub} />}
         />
-        <Route path="/stubs/:id/edit" element={<StubForm />} />
+        <Route
+          path="/stubs/:id/edit"
+          element={<StubForm stubs={stubs} onUpdate={updateStub} />}
+        />
         <Route path="/stats" element={<Stats />} />
       </Routes>
     </BrowserRouter>

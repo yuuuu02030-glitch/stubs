@@ -1,28 +1,37 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Input from "../components/Input";
 import Rating from "../components/Rating";
 import Button from "../components/Button";
 
-function StubForm({ onAdd }) {
-  const [title, setTitle] = useState("");
-  const [date, setDate] = useState("");
-  const [rating, setRating] = useState(0);
-  const [memo, setMemo] = useState("");
+function StubForm({ onAdd, stubs, onUpdate }) {
+  const { id } = useParams();
+  const isEdit = !!id;
+  const editing = stubs?.find((s) => s.id === id);
+  const [title, setTitle] = useState(editing?.title ?? "");
+  const [date, setDate] = useState(editing?.watched_on ?? "");
+  const [rating, setRating] = useState(editing?.rating ?? 0);
+  const [memo, setMemo] = useState(editing?.memo ?? "");
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    onAdd({
+    const data = {
       status: "watched",
       title,
       watched_on: date,
       rating,
       memo,
-    });
+    };
 
-    navigate("/");
+    if (isEdit) {
+      onUpdate(id, data);
+      navigate(`/stubs/${id}`);
+    } else {
+      onAdd(data);
+      navigate("/");
+    }
   };
   return (
     <form onSubmit={handleSubmit}>
@@ -51,9 +60,15 @@ function StubForm({ onAdd }) {
         value={memo}
         onChange={(e) => setMemo(e.target.value)}
       />
-      <Button type="submit" variant="danger" sub="登録">
-        PRINT STUB
-      </Button>
+      {isEdit ? (
+        <Button type="submit" variant="danger" sub="保存">
+          SAVE STUB
+        </Button>
+      ) : (
+        <Button type="submit" variant="danger" sub="登録">
+          PRINT STUB
+        </Button>
+      )}
     </form>
   );
 }
