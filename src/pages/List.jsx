@@ -1,7 +1,6 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Stub from "../components/Stub";
 import Tab from "../components/Tab";
-import Logo from "../components/Logo";
 import Button from "../components/Button";
 
 function List({ stubs, onUpdate }) {
@@ -19,7 +18,6 @@ function List({ stubs, onUpdate }) {
 
   return (
     <>
-      <Logo />
       <div style={{ padding: "40px" }}>
         <div
           role="tablist"

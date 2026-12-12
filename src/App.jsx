@@ -5,6 +5,7 @@ import Detail from "./pages/Detail";
 import List from "./pages/List";
 import Stats from "./pages/Stats";
 import StubForm from "./pages/StubForm";
+import Layout from "./components/Layout";
 import { sampleStubs } from "./data/sampleStubs";
 
 function App() {
@@ -34,20 +35,22 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route
-          path="/"
-          element={<List stubs={stubs} onUpdate={updateStub} />}
-        />
-        <Route path="/new" element={<StubForm onAdd={addStub} />} />
-        <Route
-          path="/stubs/:id"
-          element={<Detail stubs={stubs} onDelete={deleteStub} />}
-        />
-        <Route
-          path="/stubs/:id/edit"
-          element={<StubForm stubs={stubs} onUpdate={updateStub} />}
-        />
-        <Route path="/stats" element={<Stats />} />
+        <Route element={<Layout />}>
+          <Route
+            path="/"
+            element={<List stubs={stubs} onUpdate={updateStub} />}
+          />
+          <Route path="/new" element={<StubForm onAdd={addStub} />} />
+          <Route
+            path="/stubs/:id"
+            element={<Detail stubs={stubs} onDelete={deleteStub} />}
+          />
+          <Route
+            path="/stubs/:id/edit"
+            element={<StubForm stubs={stubs} onUpdate={updateStub} />}
+          />
+          <Route path="/stats" element={<Stats />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
