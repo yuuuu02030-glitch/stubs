@@ -7,7 +7,7 @@ function List({ stubs, onUpdate }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const tab = searchParams.get("tab") || "watched";
+  const tab = searchParams.get("tab") === "watchlist" ? "watchlist" : "watched";
   const watched = stubs.filter((stub) => stub.status === "watched");
   const watchlist = stubs.filter((stub) => stub.status === "watchlist");
   const shown = tab === "watched" ? watched : watchlist;

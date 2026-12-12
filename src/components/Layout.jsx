@@ -1,13 +1,16 @@
-import { NavLink, Outlet, Link } from "react-router-dom";
+import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
 import Logo from "./Logo";
 import "./Layout.css";
 
 function Layout() {
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+
   return (
     <>
-      <header className="header">
+      <header className={isHome ? "header header--large" : "header"}>
         <Link to="/" aria-label="一覧へ" className="header__logo">
-          <Logo size="small" />
+          <Logo size={isHome ? "large" : "small"} />
         </Link>
         <nav className="nav">
           <NavLink

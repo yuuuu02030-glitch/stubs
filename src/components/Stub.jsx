@@ -4,6 +4,8 @@ import "./Stub.css";
 function Stub({ stub, number, onWatched }) {
   const isWatched = stub.status === "watched";
 
+  const rating = stub.rating ?? 0;
+
   return (
     <article className={`stub stub--${stub.status}`}>
       {stub.poster_url ? (
@@ -21,11 +23,9 @@ function Stub({ stub, number, onWatched }) {
         </h2>
         {stub.title_en && <p className="stub__title-en">{stub.title_en}</p>}
         {isWatched && (
-          <p className="stub__rating" aria-label={`5点中${stub.rating}点`}>
-            {"★".repeat(stub.rating)}
-            <span className="stub__rating-off">
-              {"★".repeat(5 - stub.rating)}
-            </span>
+          <p className="stub__rating" aria-label={`5点中${rating}点`}>
+            {"★".repeat(rating)}
+            <span className="stub__rating-off">{"★".repeat(5 - rating)}</span>
           </p>
         )}
         <p className="stub__meta">
