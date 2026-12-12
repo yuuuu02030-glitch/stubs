@@ -2,6 +2,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import Stub from "../components/Stub";
 import Tab from "../components/Tab";
 import Button from "../components/Button";
+import "./List.css";
 
 function List({ stubs, onUpdate }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -17,12 +18,9 @@ function List({ stubs, onUpdate }) {
   };
 
   return (
-    <>
-      <div style={{ padding: "40px" }}>
-        <div
-          role="tablist"
-          style={{ display: "flex", gap: "50px", marginBottom: "32px" }}
-        >
+    <div className="list">
+      <div className="list__toolbar">
+        <div role="tablist" className="list__tabs">
           <Tab
             label="WATCHED"
             sub="観た"
@@ -38,30 +36,27 @@ function List({ stubs, onUpdate }) {
             onClick={() => setSearchParams({ tab: "watchlist" })}
           />
         </div>
-
         <Button sub="登録" onClick={handleClick}>
           + ADD STUB
         </Button>
-
-        <div style={{ display: "grid", gap: "20px" }}>
-          {shown.map((stub, index) => (
-            <Stub
-              key={stub.id}
-              stub={stub}
-              number={index + 1}
-              onWatched={() =>
-                onUpdate(stub.id, {
-                  status: "watched",
-                  watched_on: new Date()
-                    .toLocaleDateString("sv-SE")
-                    .slice(0, 10),
-                })
-              }
-            />
-          ))}
-        </div>
       </div>
-    </>
+
+      <div className="list__grid">
+        {shown.map((stub, index) => (
+          <Stub
+            key={stub.id}
+            stub={stub}
+            number={index + 1}
+            onWatched={() =>
+              onUpdate(stub.id, {
+                status: "watched",
+                watched_on: new Date().toLocaleDateString("sv-SE").slice(0, 10),
+              })
+            }
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 

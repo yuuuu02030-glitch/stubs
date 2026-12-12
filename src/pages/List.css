@@ -1,0 +1,33 @@
+.list {
+  padding: 0 60px;
+}
+
+.list__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list__tabs {
+  display: flex;
+  gap: 50px;
+}
+
+.list__grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 420px);
+  gap: 24px;
+}
+
+.list__grid > .stub:nth-child(3n + 1) {
+  transform: rotate(-0.8deg);
+}
+
+.list__grid > .stub:nth-child(3n + 2) {
+  transform: rotate(0.6deg);
+}
+
+.list__grid > .stub:nth-child(3n) {
+  transform: rotate(-0.4deg);
+}

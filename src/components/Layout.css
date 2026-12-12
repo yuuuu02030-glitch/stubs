@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 64px 60px 0;
+  padding: 64px 60px 32px;
 }
 
 .header--large {
