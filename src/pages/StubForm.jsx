@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import Input from "../components/Input";
 import Rating from "../components/Rating";
 import Button from "../components/Button";
+import Stub from "../components/Stub";
+import "./StubForm.css";
 
 function StubForm({ onAdd, stubs, onUpdate }) {
   const { id } = useParams();
@@ -14,16 +16,21 @@ function StubForm({ onAdd, stubs, onUpdate }) {
   const [memo, setMemo] = useState(editing?.memo ?? "");
   const navigate = useNavigate();
 
+  const data = {
+    status: "watched",
+    title,
+    watched_on: date,
+    rating,
+    memo,
+  };
+
+  const preview = {
+    ...editing,
+    ...data,
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const data = {
-      status: "watched",
-      title,
-      watched_on: date,
-      rating,
-      memo,
-    };
 
     if (isEdit) {
       onUpdate(id, data);
@@ -34,42 +41,76 @@ function StubForm({ onAdd, stubs, onUpdate }) {
     }
   };
   return (
-    <form onSubmit={handleSubmit}>
-      <Input
-        id="title"
-        label="TITLE"
-        sub="作品名"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <Input
-        id="date"
-        label="DATE"
-        sub="日付"
-        type="date"
-        value={date}
-        onChange={(e) => setDate(e.target.value)}
-      />
-      <Rating value={rating} onChange={setRating} />
-      <Input
-        id="memo"
-        label="MEMO"
-        sub="メモ"
-        multiline
-        placeholder="感想を書く"
-        value={memo}
-        onChange={(e) => setMemo(e.target.value)}
-      />
-      {isEdit ? (
-        <Button type="submit" variant="danger" sub="保存">
-          SAVE STUB
-        </Button>
-      ) : (
-        <Button type="submit" variant="danger" sub="登録">
-          PRINT STUB
-        </Button>
-      )}
-    </form>
+    <div className="stub-form">
+      <Link to="/" className="stub-form__back">
+        ← BACK
+      </Link>
+
+      <div className="stub-form__layout">
+        <section className="stub-form__paper">
+          <h2 className="stub-form__title">
+            {isEdit ? "EDIT STUB" : "NEW STUB"}
+            <span className="stub-form__title-sub">
+              {isEdit ? "作品を編集" : "作品を登録"}
+            </span>
+          </h2>
+
+          <form onSubmit={handleSubmit} className="stub-form__form">
+            <Input
+              id="title"
+              label="TITLE"
+              sub="作品名"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+            <Input
+              id="date"
+              label="DATE"
+              sub="観た日"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+            />
+
+            <fieldset className="stub-form__field">
+              <legend className="stub-form__legend">
+                WHERE<span className="stub-form__legend-sub">観た場所</span>
+              </legend>
+            </fieldset>
+
+            <fieldset className="stub-form__field">
+              <legend className="stub-form__legend">
+                RATING<span className="stub-form__legend-sub">評価</span>
+              </legend>
+              <Rating value={rating} onChange={setRating} />
+            </fieldset>
+
+            <Input
+              id="memo"
+              label="MEMO"
+              sub="メモ"
+              multiline
+              placeholder="感想を書く"
+              value={memo}
+              onChange={(e) => setMemo(e.target.value)}
+            />
+
+            <Button
+              type="submit"
+              variant="danger"
+              sub={isEdit ? "保存" : "登録"}
+            >
+              {isEdit ? "SAVE STUB" : "PRINT STUB"}
+            </Button>
+          </form>
+        </section>
+
+        <section className="stub-form__preview" inert={true}>
+          <p className="stub-form__preview-label">PREVIEW</p>
+          <Stub stub={preview} number={1} />
+        </section>
+      </div>
+    </div>
   );
 }
 

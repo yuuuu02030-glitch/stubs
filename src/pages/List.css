@@ -10,7 +10,7 @@
 
 .list__tabs {
   display: flex;
-  gap: 50px;
+  gap: 16px;
 }
 
 .list__grid {

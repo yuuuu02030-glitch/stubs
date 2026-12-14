@@ -1,0 +1,102 @@
+.stub-form {
+  padding: 0 60px;
+}
+
+.stub-form__back {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.35em;
+  color: var(--color-paper);
+  transition: color 0.2s;
+}
+
+.stub-form__back:hover {
+  color: var(--color-amber);
+}
+
+.stub-form__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.stub-form__paper {
+  padding: 16px 14px;
+  border-radius: 8px;
+  background: var(--color-paper);
+}
+
+.stub-form__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--color-perforation);
+  font-family: var(--font-anton);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--color-red);
+}
+
+.stub-form__title-sub {
+  font-family: var(--font-kaku);
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--color-brown);
+}
+
+.stub-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.stub-form__field {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.stub-form__legend {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  color: var(--color-brown);
+}
+
+.stub-form__legend-sub {
+  font-family: var(--font-kaku);
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+.stub-form__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.stub-form__preview-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  color: var(--color-paper);
+}
+
+.stub-form__preview > .stub {
+  transform: rotate(-0.9deg);
+}
