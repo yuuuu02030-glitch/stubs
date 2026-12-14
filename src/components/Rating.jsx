@@ -3,9 +3,19 @@ import "./Rating.css";
 
 const stars = [1, 2, 3, 4, 5];
 
-function Rating({ value, onChange }) {
+function Rating({ value, onChange, readOnly }) {
   const [hover, setHover] = useState(0);
   const shown = hover || value;
+
+  const handleClick = (n) => {
+    if (readOnly) return;
+    onChange(n === value ? 0 : n);
+  };
+
+  const handleEnter = (n) => {
+    if (readOnly) return;
+    setHover(n);
+  };
 
   return (
     <div
@@ -22,8 +32,8 @@ function Rating({ value, onChange }) {
           aria-checked={value === n}
           aria-label={`${n}点`}
           className={`rating__star ${n <= shown ? "rating__star--on" : ""}`}
-          onClick={() => onChange(n === value ? 0 : n)}
-          onMouseEnter={() => setHover(n)}
+          onClick={() => handleClick()}
+          onMouseEnter={() => handleEnter()}
         >
           ★
         </button>

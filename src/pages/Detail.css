@@ -1,0 +1,16 @@
+.detail {
+  padding: 0 60px;
+}
+
+.detail__back {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.35em;
+  color: var(--color-paper);
+  transition: color 0.2s;
+}
+
+.detail__back:hover {
+  color: var(--color-amber);
+}

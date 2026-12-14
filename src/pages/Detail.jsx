@@ -1,6 +1,7 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import Stub from "../components/Stub";
 import Button from "../components/Button";
+import Rating from "../components/Rating";
+import "./Detail.css";
 
 function Detail({ stubs, onDelete }) {
   const { id } = useParams();
@@ -24,17 +25,60 @@ function Detail({ stubs, onDelete }) {
   };
 
   return (
-    <>
-      <Link to="/">← BACK</Link>
-      <Stub stub={stub} number={1} />
-      {stub.memo && <p>{stub.memo}</p>}
-      <Button sub="編集" variant="ghost" onClick={handleClick}>
-        EDIT
-      </Button>
-      <Button sub="削除" variant="danger" onClick={handleDelete}>
-        DELETE
-      </Button>
-    </>
+    <div className="detail">
+      <Link to="/" className="detail__back">
+        ← BACK
+      </Link>
+
+      <article className="detail__ticket">
+        <div className="detail__main">
+          <p className="detail__label">ADMIT ONE ・NO.32</p>
+          <h2 className="detail__title">{stub.title}</h2>
+
+          <div className="detail__meta">
+            <div className="detail__item">
+              <p className="detail__item-label">
+                DATE<span>観た日</span>
+              </p>
+              <p className="detail__item-value">{stub.watched_on}</p>
+            </div>
+            <div className="detail__item">
+              <p className="detail__item-label">
+                WHERE<span>観た場所</span>
+              </p>
+              <p className="detail__item-value">{stub.theater}</p>
+            </div>
+            <div className="detail__item">
+              <p className="detail__item-label">
+                RATING<span>評価</span>
+              </p>
+              <Rating value={stub.rating} readOnly />
+            </div>
+          </div>
+          {stub.memo && (
+            <div className="detail__memo">
+              <p className="detail__item-label">
+                MEMO<span>メモ</span>
+              </p>
+              <p className="detail__memo-value">{stub.memo}</p>
+            </div>
+          )}
+
+          <div className="detail__actions">
+            <Button sub="編集" variant="ghost" onClick={handleClick}>
+              EDIT
+            </Button>
+            <Button sub="削除" variant="danger" onClick={handleDelete}>
+              DELETE
+            </Button>
+          </div>
+        </div>
+        <div className="detail__side">
+          <p className="detail__number">NO.32</p>
+          <p className="detail__date">{stub.watched_on}</p>
+        </div>
+      </article>
+    </div>
   );
 }
 
