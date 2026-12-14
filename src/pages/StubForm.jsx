@@ -6,6 +6,21 @@ import Button from "../components/Button";
 import Stub from "../components/Stub";
 import "./StubForm.css";
 
+const places = [
+  "2D",
+  "IMAX",
+  "4DX",
+  "Netflix",
+  "U-NEXT",
+  "Hulu",
+  "Prime Video",
+];
+
+const statuses = [
+  { value: "watched", label: "WATCHED", sub: "観た" },
+  { value: "watchlist", label: "WATCHLIST", sub: "観たい" },
+];
+
 function StubForm({ onAdd, stubs, onUpdate }) {
   const { id } = useParams();
   const isEdit = !!id;
@@ -14,13 +29,19 @@ function StubForm({ onAdd, stubs, onUpdate }) {
   const [date, setDate] = useState(editing?.watched_on ?? "");
   const [rating, setRating] = useState(editing?.rating ?? 0);
   const [memo, setMemo] = useState(editing?.memo ?? "");
+  const [theater, setTheater] = useState(editing?.theater ?? "");
+  const [status, setStatus] = useState(editing?.status ?? "watched");
+  const [releaseDate, setReleaseDate] = useState(editing?.release_date ?? "");
   const navigate = useNavigate();
+  const isWatched = status === "watched";
 
   const data = {
-    status: "watched",
+    status,
     title,
-    watched_on: date,
-    rating,
+    watched_on: isWatched ? date : "",
+    release_date: !isWatched ? releaseDate : "",
+    theater: isWatched ? theater : "",
+    rating: isWatched ? rating : 0,
     memo,
   };
 
@@ -40,6 +61,7 @@ function StubForm({ onAdd, stubs, onUpdate }) {
       navigate("/");
     }
   };
+
   return (
     <div className="stub-form">
       <Link to="/" className="stub-form__back">
@@ -56,6 +78,30 @@ function StubForm({ onAdd, stubs, onUpdate }) {
           </h2>
 
           <form onSubmit={handleSubmit} className="stub-form__form">
+            <fieldset className="stub-form__field">
+              <legend className="stub-form__legend">
+                STATUS<span className="stub-form__legend-sub">種類</span>
+              </legend>
+              <div className="stub-form__statuses">
+                {statuses.map((s) => (
+                  <button
+                    key={s.value}
+                    type="button"
+                    className={
+                      status === s.value
+                        ? "stub-form__status stub-form__status--active"
+                        : "stub-form__status"
+                    }
+                    aria-pressed={status === s.value}
+                    onClick={() => setStatus(s.value)}
+                  >
+                    {s.label}
+                    <span className="stub-form__status-sub">{s.sub}</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
             <Input
               id="title"
               label="TITLE"
@@ -63,27 +109,61 @@ function StubForm({ onAdd, stubs, onUpdate }) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
-            <Input
-              id="date"
-              label="DATE"
-              sub="観た日"
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
 
-            <fieldset className="stub-form__field">
-              <legend className="stub-form__legend">
-                WHERE<span className="stub-form__legend-sub">観た場所</span>
-              </legend>
-            </fieldset>
+            {isWatched && (
+              <Input
+                id="date"
+                label="DATE"
+                sub="観た日"
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+              />
+            )}
+            {!isWatched && (
+              <Input
+                id="release"
+                label="RELEASE"
+                sub="公開日"
+                type="date"
+                value={releaseDate}
+                onChange={(e) => setReleaseDate(e.target.value)}
+              />
+            )}
 
-            <fieldset className="stub-form__field">
-              <legend className="stub-form__legend">
-                RATING<span className="stub-form__legend-sub">評価</span>
-              </legend>
-              <Rating value={rating} onChange={setRating} />
-            </fieldset>
+            {isWatched && (
+              <fieldset className="stub-form__field">
+                <legend className="stub-form__legend">
+                  WHERE<span className="stub-form__legend-sub">観た場所</span>
+                </legend>
+                <div className="stub-form__places">
+                  {places.map((place) => (
+                    <button
+                      key={place}
+                      type="button"
+                      className={
+                        theater === place
+                          ? "stub-form__place stub-form__place--active"
+                          : "stub-form__place"
+                      }
+                      aria-pressed={theater === place}
+                      onClick={() => setTheater(place === theater ? "" : place)}
+                    >
+                      {place}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
+            {isWatched && (
+              <fieldset className="stub-form__field">
+                <legend className="stub-form__legend">
+                  RATING<span className="stub-form__legend-sub">評価</span>
+                </legend>
+                <Rating value={rating} onChange={setRating} />
+              </fieldset>
+            )}
 
             <Input
               id="memo"

@@ -1,6 +1,7 @@
 .button {
   display: inline-flex;
   align-items: baseline;
+  justify-content: center;
   line-height: 1;
   gap: 8px;
   padding: 10px 20px;

@@ -100,3 +100,61 @@
 .stub-form__preview > .stub {
   transform: rotate(-0.9deg);
 }
+
+.stub-form__places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stub-form__place {
+  padding: 10px 15px;
+  border: 1px solid var(--color-beige);
+  border-radius: 35px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-brown);
+  cursor: pointer;
+}
+
+.stub-form__place--active {
+  border-color: var(--color-red);
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+.stub-form__statuses {
+  display: flex;
+  gap: 8px;
+}
+
+.stub-form__status {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--color-beige);
+  background: none;
+  border-radius: 10px;
+  color: var(--color-brown);
+  font-family: var(--font-anton);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.stub-form__status-sub {
+  font-size: 12px;
+  font-family: var(--font-kaku);
+  letter-spacing: 0;
+}
+
+.stub-form__status--active {
+  border-color: var(--color-brown);
+  background: var(--color-brown);
+  color: var(--color-paper);
+}
