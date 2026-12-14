@@ -37,7 +37,7 @@ function StubForm({ onAdd, stubs, onUpdate }) {
 
   const data = {
     status,
-    title,
+    title: title.trim(),
     watched_on: isWatched ? date : "",
     release_date: !isWatched ? releaseDate : "",
     theater: isWatched ? theater : "",
@@ -52,6 +52,11 @@ function StubForm({ onAdd, stubs, onUpdate }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (title.trim() === "") {
+      alert("作品名を入力してください");
+      return;
+    }
 
     if (isEdit) {
       onUpdate(id, data);
@@ -105,6 +110,7 @@ function StubForm({ onAdd, stubs, onUpdate }) {
             <Input
               id="title"
               label="TITLE"
+              required
               sub="作品名"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -114,6 +120,7 @@ function StubForm({ onAdd, stubs, onUpdate }) {
               <Input
                 id="date"
                 label="DATE"
+                required
                 sub="観た日"
                 type="date"
                 value={date}
