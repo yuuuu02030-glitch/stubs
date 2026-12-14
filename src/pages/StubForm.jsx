@@ -69,7 +69,7 @@ function StubForm({ onAdd, stubs, onUpdate }) {
 
   return (
     <div className="stub-form">
-      <Link to="/" className="stub-form__back">
+      <Link to={isEdit ? `/stubs/${id}` : "/"} className="stub-form__back">
         ← BACK
       </Link>
 
