@@ -32,8 +32,8 @@ function Rating({ value, onChange, readOnly }) {
           aria-checked={value === n}
           aria-label={`${n}点`}
           className={`rating__star ${n <= shown ? "rating__star--on" : ""}`}
-          onClick={() => handleClick()}
-          onMouseEnter={() => handleEnter()}
+          onClick={() => handleClick(n)}
+          onMouseEnter={() => handleEnter(n)}
         >
           ★
         </button>

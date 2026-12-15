@@ -14,3 +14,128 @@
 .detail__back:hover {
   color: var(--color-amber);
 }
+
+.detail__ticket {
+  display: flex;
+  position: relative;
+  margin-top: 24px;
+  gap: 16px;
+  width: 900px;
+  min-height: 510px;
+  background: var(--color-paper);
+  border-radius: 10px;
+  color: var(--color-ink);
+  mask:
+    radial-gradient(circle 10px at right 150px top 0, #0000 98%, #000) top /
+      100% 51% no-repeat,
+    radial-gradient(circle 10px at right 150px bottom 0, #0000 98%, #000)
+      bottom / 100% 51% no-repeat;
+}
+
+.detail__main {
+  display: flex;
+  flex-direction: column;
+  padding: 44px;
+  flex: 1;
+}
+
+.detail__main > * {
+  margin: 0;
+}
+
+.detail__label {
+  font-family: var(--font-mono);
+  color: var(--color-red);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+}
+
+.detail__title {
+  font-family: var(--font-kaisei);
+  font-size: 40px;
+  padding-bottom: 16px;
+  margin: 16px 0;
+  border-bottom: 2px dashed var(--color-perforation);
+}
+
+.detail__meta {
+  display: flex;
+  gap: 56px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 2px dashed var(--color-perforation);
+}
+
+.detail__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail__item-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  color: var(--color-brown);
+}
+
+.detail__item-label span {
+  font-family: var(--font-kaku);
+}
+
+.detail__item-value {
+  font-family: var(--font-anton);
+  font-size: 22px;
+}
+
+.detail__memo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail__memo > * {
+  margin: 0;
+}
+
+.detail__memo-value {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.detail__actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.detail__side {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 150px;
+  writing-mode: vertical-rl;
+  border-left: 2px dashed var(--color-perforation);
+}
+
+.detail__side > * {
+  margin: 0;
+}
+
+.detail__number {
+  font-family: var(--font-anton);
+  color: var(--color-red);
+  font-size: 44px;
+}
+
+.detail__date {
+  font-family: var(--font-mono);
+  color: var(--color-brown);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}

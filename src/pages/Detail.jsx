@@ -6,12 +6,13 @@ import "./Detail.css";
 function Detail({ stubs, onDelete }) {
   const { id } = useParams();
   const navigate = useNavigate();
-
   const stub = stubs.find((s) => s.id === id);
 
   if (!stub) {
     return <p>見つかりません</p>;
   }
+
+  const isWatched = stub.status === "watched";
 
   const handleClick = () => {
     navigate(`/stubs/${id}/edit`);
@@ -36,25 +37,44 @@ function Detail({ stubs, onDelete }) {
           <h2 className="detail__title">{stub.title}</h2>
 
           <div className="detail__meta">
-            <div className="detail__item">
-              <p className="detail__item-label">
-                DATE<span>観た日</span>
-              </p>
-              <p className="detail__item-value">{stub.watched_on}</p>
-            </div>
-            <div className="detail__item">
-              <p className="detail__item-label">
-                WHERE<span>観た場所</span>
-              </p>
-              <p className="detail__item-value">{stub.theater}</p>
-            </div>
-            <div className="detail__item">
-              <p className="detail__item-label">
-                RATING<span>評価</span>
-              </p>
-              <Rating value={stub.rating} readOnly />
-            </div>
+            {isWatched && (
+              <>
+                <div className="detail__item">
+                  <p className="detail__item-label">
+                    DATE<span>観た日</span>
+                  </p>
+                  <p className="detail__item-value">
+                    {stub.watched_on.replaceAll("-", ".")}
+                  </p>
+                </div>
+                <div className="detail__item">
+                  <p className="detail__item-label">
+                    WHERE<span>観た場所</span>
+                  </p>
+                  <p className="detail__item-value">{stub.theater}</p>
+                </div>
+                <div className="detail__item">
+                  <p className="detail__item-label">
+                    RATING<span>評価</span>
+                  </p>
+                  <Rating value={stub.rating} readOnly />
+                </div>
+              </>
+            )}
+            {!isWatched && (
+              <>
+                <div className="detail__item">
+                  <p className="detail__item-label">
+                    RELEASE<span>公開日</span>
+                  </p>
+                  <p className="detail__item-value">
+                    {stub.release_date.replaceAll("-", ".")}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
+
           {stub.memo && (
             <div className="detail__memo">
               <p className="detail__item-label">
@@ -74,8 +94,13 @@ function Detail({ stubs, onDelete }) {
           </div>
         </div>
         <div className="detail__side">
-          <p className="detail__number">NO.32</p>
-          <p className="detail__date">{stub.watched_on}</p>
+          <p className="detail__number">NO.032</p>
+          <p className="detail__date">
+            {(isWatched ? stub.watched_on : stub.release_date).replaceAll(
+              "-",
+              ".",
+            )}
+          </p>
         </div>
       </article>
     </div>
