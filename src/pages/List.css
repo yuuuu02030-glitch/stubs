@@ -1,4 +1,6 @@
 .list {
+  max-width: 1428px;
+  margin: 0 auto;
   padding: 0 60px;
 }
 
