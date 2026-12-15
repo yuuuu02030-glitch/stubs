@@ -2,6 +2,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import Stub from "../components/Stub";
 import Tab from "../components/Tab";
 import Button from "../components/Button";
+import { getStubNumber } from "../utils/getStubNumber";
 import "./List.css";
 
 function List({ stubs, onUpdate }) {
@@ -42,11 +43,11 @@ function List({ stubs, onUpdate }) {
       </div>
 
       <div className="list__grid">
-        {shown.map((stub, index) => (
+        {shown.map((stub) => (
           <Stub
             key={stub.id}
             stub={stub}
-            number={index + 1}
+            number={getStubNumber(stubs, stub.id)}
             onWatched={() =>
               onUpdate(stub.id, {
                 status: "watched",

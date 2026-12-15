@@ -1,6 +1,7 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import Rating from "../components/Rating";
+import { getStubNumber } from "../utils/getStubNumber";
 import "./Detail.css";
 
 function Detail({ stubs, onDelete }) {
@@ -13,6 +14,8 @@ function Detail({ stubs, onDelete }) {
   }
 
   const isWatched = stub.status === "watched";
+
+  const number = getStubNumber(stubs, id);
 
   const handleClick = () => {
     navigate(`/stubs/${id}/edit`);
@@ -33,7 +36,9 @@ function Detail({ stubs, onDelete }) {
 
       <article className="detail__ticket">
         <div className="detail__main">
-          <p className="detail__label">ADMIT ONE ・NO.32</p>
+          <p className="detail__label">
+            ADMIT ONE ・NO.{String(number).padStart(3, "0")}
+          </p>
           <h2 className="detail__title">{stub.title}</h2>
 
           <div className="detail__meta">
@@ -94,7 +99,7 @@ function Detail({ stubs, onDelete }) {
           </div>
         </div>
         <div className="detail__side">
-          <p className="detail__number">NO.032</p>
+          <p className="detail__number">NO.{String(number).padStart(3, "0")}</p>
           <p className="detail__date">
             {(isWatched ? stub.watched_on : stub.release_date).replaceAll(
               "-",
