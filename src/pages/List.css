@@ -5,7 +5,7 @@
 .list__toolbar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: 24px;
 }
 
@@ -22,6 +22,7 @@
 .list__sort::after {
   content: "▼";
   position: absolute;
+  font-size: 10px;
   right: 8px;
   top: 50%;
   transform: translateY(-50%);
@@ -42,6 +43,22 @@
 
 .list__select option {
   background: var(--color-navy);
+  color: var(--color-paper);
+}
+
+.list__movie-length {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-anton);
+  font-size: 30px;
+  color: var(--color-white);
+  line-height: 1;
+}
+
+.list__movie-length-sub {
+  font-family: var(--font-mono);
+  font-size: 15px;
   color: var(--color-paper);
 }
 

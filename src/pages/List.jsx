@@ -57,6 +57,13 @@ function List({ stubs, onUpdate }) {
             <option value="old">古い順</option>
           </select>
         </div>
+        <div>
+          <p className="list__movie-length">
+            <span className="list__movie-length-sub">2026</span>
+            {sorted.length}
+            <span className="list__movie-length-sub">MOVIES</span>
+          </p>
+        </div>
         <Button sub="登録" onClick={handleClick}>
           + ADD STUB
         </Button>
