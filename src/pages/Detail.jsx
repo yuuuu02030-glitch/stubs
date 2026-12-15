@@ -37,7 +37,8 @@ function Detail({ stubs, onDelete }) {
       <article className="detail__ticket">
         <div className="detail__main">
           <p className="detail__label">
-            ADMIT ONE ・NO.{String(number).padStart(3, "0")}
+            ADMIT ONE
+            {isWatched && `・NO.${String(number).padStart(3, "0")}`}
           </p>
           <h2 className="detail__title">{stub.title}</h2>
 
@@ -99,7 +100,11 @@ function Detail({ stubs, onDelete }) {
           </div>
         </div>
         <div className="detail__side">
-          <p className="detail__number">NO.{String(number).padStart(3, "0")}</p>
+          <p className="detail__number">
+            {isWatched
+              ? `NO.${String(number).padStart(3, "0")}`
+              : "COMING SOON..."}
+          </p>
           <p className="detail__date">
             {(isWatched ? stub.watched_on : stub.release_date).replaceAll(
               "-",
