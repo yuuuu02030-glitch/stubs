@@ -49,7 +49,7 @@ function App() {
             path="/stubs/:id/edit"
             element={<StubForm stubs={stubs} onUpdate={updateStub} />}
           />
-          <Route path="/stats" element={<Stats />} />
+          <Route path="/stats" element={<Stats stubs={stubs} />} />
         </Route>
       </Routes>
     </BrowserRouter>

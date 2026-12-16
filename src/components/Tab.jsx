@@ -11,7 +11,7 @@ function Tab({ label, sub, count, active, onClick }) {
     >
       <span className="tab__label">{label}</span>
       {sub && <span className="tab__sub">{sub}</span>}
-      <span className="tab__count">{count}</span>
+      {count && <span className="tab__count">{count}</span>}
     </button>
   );
 }

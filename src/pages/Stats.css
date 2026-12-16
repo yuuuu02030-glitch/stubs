@@ -1,0 +1,153 @@
+.stats {
+  padding: 0 60px;
+}
+
+.stats__year {
+  display: flex;
+  gap: 28px;
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.stats h2,
+.stats h3,
+.stats p {
+  margin: 0;
+}
+
+.stats__card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 28px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.04);
+  border-radius: 12px;
+}
+
+.stats__card--wide {
+  grid-column: 1 / -1;
+}
+
+.stats__heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono);
+  color: var(--color-amber);
+  font-size: 13px;
+  letter-spacing: 0.25em;
+}
+
+.stats__heading span {
+  font-family: var(--font-kaku);
+}
+
+.stats__watched {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-anton);
+  font-size: 84px;
+  line-height: 1;
+  color: var(--color-paper);
+}
+
+.stats__watched span {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+}
+
+.stats__subs {
+  display: flex;
+  gap: 24px;
+}
+
+.stats__card-sub {
+  flex: 1;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.stats__heading-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.stats__heading-sub span {
+  font-family: var(--font-kaku);
+}
+
+.stats__average,
+.stats__theater {
+  font-family: var(--font-anton);
+  color: var(--color-paper);
+  font-size: 26px;
+}
+
+.stats__average {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats__chart {
+  display: flex;
+  gap: 15px;
+  height: 200px;
+  font-family: var(--font-kaku);
+  color: var(--color-muted);
+}
+
+.stats__month {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats__bar {
+  width: 100%;
+  background: linear-gradient(var(--color-amber), #d98c33);
+  border-radius: 4px 4px 0 0;
+}
+
+.stats__bar--current {
+  background: var(--color-amber);
+  box-shadow: 0 0 18px rgb(255 195 90 / 0.6);
+}
+
+.stats__best {
+  display: flex;
+  gap: 18px;
+}
+
+.stats__rank {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stats__place {
+  font-family: var(--font-anton);
+  color: var(--color-paper);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+}
+
+.stats__rank:nth-child(1) .stats__place {
+  color: var(--color-amber);
+}
