@@ -130,7 +130,7 @@
 .login__seat {
   flex-shrink: 0;
   width: 70px;
-  height: 60px;
+  height: 46px;
   background: linear-gradient(#8b222c 0%, #761f2d 52%, var(--color-navy) 144%);
   border-radius: 18px 18px 0 0;
 }
