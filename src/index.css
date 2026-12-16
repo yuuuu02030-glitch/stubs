@@ -12,3 +12,8 @@ body {
   color: var(--color-paper);
   font-family: var(--font-kaku);
 }
+
+html,
+body {
+  overscroll-behavior: none;
+}
