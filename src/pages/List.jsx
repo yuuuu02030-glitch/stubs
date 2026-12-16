@@ -46,44 +46,71 @@ function List({ stubs, onUpdate }) {
             onClick={() => setSearchParams({ tab: "watchlist" })}
           />
         </div>
-        <div className="list__sort">
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            aria-label="並べ替え"
-            className="list__select"
-          >
-            <option value="new">新しい順</option>
-            <option value="old">古い順</option>
-          </select>
-        </div>
-        <div>
-          <p className="list__movie-length">
-            <span className="list__movie-length-sub">2026</span>
-            {sorted.length}
-            <span className="list__movie-length-sub">MOVIES</span>
-          </p>
-        </div>
-        <Button sub="登録" onClick={handleClick}>
-          + ADD STUB
-        </Button>
+        {sorted.length !== 0 && (
+          <>
+            <div className="list__sort">
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                aria-label="並べ替え"
+                className="list__select"
+              >
+                <option value="new">新しい順</option>
+                <option value="old">古い順</option>
+              </select>
+            </div>
+            <div>
+              <p className="list__movie-length">
+                {sorted.length}
+                <span className="list__movie-length-sub">MOVIES</span>
+              </p>
+            </div>
+            <Button sub="登録" onClick={handleClick}>
+              + ADD STUB
+            </Button>
+          </>
+        )}
       </div>
 
-      <div className="list__grid">
-        {sorted.map((stub) => (
-          <Stub
-            key={stub.id}
-            stub={stub}
-            number={getStubNumber(stubs, stub.id)}
-            onWatched={() =>
-              onUpdate(stub.id, {
-                status: "watched",
-                watched_on: new Date().toLocaleDateString("sv-SE").slice(0, 10),
-              })
-            }
-          />
-        ))}
-      </div>
+      {sorted.length === 0 ? (
+        <div className="list__no-stub">
+          <h2 className="list__no-stub-label">NO STUBS YET</h2>
+          <p className="list__no-stub-sub">まだ作品の登録がありません</p>
+          <p className="list__no-stub-sub">
+            {tab === "watched" ? "最初に観た映画" : "これから観たい映画"}
+            を登録して、1枚目の半券を発行しましょう
+          </p>
+          <div className="list__seats" aria-hidden="true">
+            {Array.from({ length: 7 }).map((_, i) => (
+              <div key={i} className="list__chair">
+                <div className="list__backrest" />
+                <div className="list__seat" />
+              </div>
+            ))}
+          </div>
+          <Button sub="登録" onClick={handleClick}>
+            + ADD FIRST STUB
+          </Button>
+        </div>
+      ) : (
+        <div className="list__grid">
+          {sorted.map((stub) => (
+            <Stub
+              key={stub.id}
+              stub={stub}
+              number={getStubNumber(stubs, stub.id)}
+              onWatched={() =>
+                onUpdate(stub.id, {
+                  status: "watched",
+                  watched_on: new Date()
+                    .toLocaleDateString("sv-SE")
+                    .slice(0, 10),
+                })
+              }
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
