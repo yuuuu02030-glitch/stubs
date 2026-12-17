@@ -8,8 +8,12 @@ function Stub({ stub, number, onWatched }) {
 
   return (
     <article className={`stub stub--${stub.status}`}>
-      {stub.poster_url ? (
-        <img className="stub__poster" src={stub.poster_url} alt={stub.title} />
+      {stub.tmdb?.poster_path ? (
+        <img
+          className="stub__poster"
+          src={`https://image.tmdb.org/t/p/w185${stub.tmdb?.poster_path}`}
+          alt={stub.title}
+        />
       ) : (
         <div className="stub__poster stub__poster--empty" />
       )}

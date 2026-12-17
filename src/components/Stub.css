@@ -25,6 +25,10 @@
   object-fit: cover;
 }
 
+.stub__poster img {
+  object-fit: cover;
+}
+
 .stub__poster--empty {
   background: linear-gradient(160deg, #f0434a, #8a4fd6);
 }

@@ -2,6 +2,54 @@
   padding: 0 60px;
 }
 
+.detail__detail {
+  display: flex;
+  gap: 80px;
+  margin-top: 24px;
+}
+
+.detail__poster {
+  display: block;
+  width: 340px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.detail__poster--empty {
+  background: linear-gradient(160deg, #f0434a, #8a4fd6);
+}
+
+.detail__story {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1320px;
+  font-family: var(--font-mono);
+  color: var(--color-amber);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+}
+
+.detail__story h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.detail__story span {
+  font-family: var(--font-kaku);
+}
+
+.detail__story p {
+  font-family: var(--font-kaku);
+  color: var(--color-paper);
+  font-size: 14px;
+  line-height: 2em;
+  letter-spacing: 0.05em;
+}
+
 .detail__back {
   text-decoration: none;
   font-family: var(--font-mono);
@@ -18,7 +66,6 @@
 .detail__ticket {
   display: flex;
   position: relative;
-  margin-top: 24px;
   gap: 16px;
   width: 900px;
   min-height: 510px;
@@ -50,12 +97,36 @@
   letter-spacing: 0.25em;
 }
 
-.detail__title {
-  font-family: var(--font-kaisei);
-  font-size: 40px;
+.detail__titles > * {
+  margin: 0;
+}
+
+.detail__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   padding-bottom: 16px;
   margin: 16px 0;
   border-bottom: 2px dashed var(--color-perforation);
+}
+
+.detail__title {
+  font-family: var(--font-kaisei);
+  font-size: 40px;
+}
+
+.detail__title-sub {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-anton);
+  color: var(--color-brown);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+
+.detail__dot {
+  font-size: 5px;
 }
 
 .detail__meta {
@@ -91,10 +162,21 @@
   font-size: 22px;
 }
 
+.detail__item-genre {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-kaku);
+}
+
 .detail__memo {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin-bottom: 24px;
 }
 
 .detail__memo > * {

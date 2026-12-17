@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
+import { searchMovies } from "../api/tmdb";
+import { getMovieDetails } from "../api/tmdb";
 import Input from "../components/Input";
 import Rating from "../components/Rating";
 import Button from "../components/Button";
@@ -32,8 +34,17 @@ function StubForm({ onAdd, stubs, onUpdate }) {
   const [theater, setTheater] = useState(editing?.theater ?? "");
   const [status, setStatus] = useState(editing?.status ?? "watched");
   const [releaseDate, setReleaseDate] = useState(editing?.release_date ?? "");
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState([]);
+  const [selected, setSelected] = useState(editing?.tmdb ?? null);
   const navigate = useNavigate();
   const isWatched = status === "watched";
+
+  async function handleSearch() {
+    if (query.trim() === "") return;
+    const movies = await searchMovies(query);
+    setResults(movies);
+  }
 
   const data = {
     status,
@@ -43,6 +54,7 @@ function StubForm({ onAdd, stubs, onUpdate }) {
     theater: isWatched ? theater : "",
     rating: isWatched ? rating : 0,
     memo,
+    tmdb: selected,
   };
 
   const preview = {
@@ -65,6 +77,24 @@ function StubForm({ onAdd, stubs, onUpdate }) {
       onAdd(data);
       navigate("/");
     }
+  };
+
+  const handleSelect = async (movie) => {
+    const ja = await getMovieDetails(movie.id, "ja-JP");
+    const en = await getMovieDetails(movie.id, "en-US");
+
+    setTitle(movie.title);
+    setReleaseDate(movie.release_date);
+    setResults([]);
+    setSelected({
+      id: movie.id,
+      poster_path: ja.poster_path,
+      original_title: en.title,
+      overview: ja.overview,
+      release_date: ja.release_date,
+      runtime: ja.runtime,
+      genres: ja.genres.map((g) => g.name),
+    });
   };
 
   return (
@@ -106,7 +136,34 @@ function StubForm({ onAdd, stubs, onUpdate }) {
                 ))}
               </div>
             </fieldset>
+            <div className="stub-form__search">
+              <input
+                type="text"
+                placeholder="作品を検索"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <button type="button" onClick={handleSearch}>
+                検索
+              </button>
 
+              <ul className="stub-form__result">
+                {results.map((movie) => (
+                  <li key={movie.id}>
+                    <button type="button" onClick={() => handleSelect(movie)}>
+                      {movie.poster_path && (
+                        <img
+                          src={`https://image.tmdb.org/t/p/w92${movie.poster_path}`}
+                          alt=""
+                        />
+                      )}
+                      <p>{movie.title}</p>
+                      <p>{movie.release_date.slice(0, 4)}</p>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <Input
               id="title"
               label="TITLE"

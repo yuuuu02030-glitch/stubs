@@ -19,3 +19,11 @@ export async function searchMovies(query) {
   const data = await res.json();
   return data.results;
 }
+
+export async function getMovieDetails(id, lang) {
+  const res = await fetch(`${BASE_URL}/movie/${id}?language=${lang}`, options);
+
+  if (!res.ok) throw new Error("取得に失敗しました");
+
+  return await res.json();
+}

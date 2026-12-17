@@ -7,6 +7,7 @@ import Stats from "./pages/Stats";
 import StubForm from "./pages/StubForm";
 import Layout from "./components/Layout";
 import { sampleStubs } from "./data/sampleStubs";
+import { getMovieDetails } from "./api/tmdb";
 
 function App() {
   const [stubs, setStubs] = useState(() => {
@@ -30,6 +31,8 @@ function App() {
   useEffect(() => {
     localStorage.setItem("stubs", JSON.stringify(stubs));
   }, [stubs]);
+
+  getMovieDetails(372058, "ja-JP").then((m) => console.log(m));
 
   return (
     <BrowserRouter>
