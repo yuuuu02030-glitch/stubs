@@ -10,7 +10,7 @@
 
 .stats__grid {
   display: grid;
-  grid-template-columns: 420px 1fr;
+  grid-template-columns: 420px minmax(0, 1fr);
   gap: 16px;
   margin-top: 16px;
 }
@@ -29,10 +29,6 @@
   border: 1px solid rgb(255 255 255 / 0.1);
   background: rgb(255 255 255 / 0.04);
   border-radius: 12px;
-}
-
-.stats__card--wide {
-  grid-column: 1 / -1;
 }
 
 .stats__heading {
@@ -131,6 +127,54 @@
   box-shadow: 0 0 18px rgb(255 195 90 / 0.6);
 }
 
+.stats__genres {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.stats__genre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stats__genre-name {
+  width: 98px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: var(--font-kaku);
+  font-size: 14px;
+  color: var(--color-paper);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stats__genre-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.04);
+}
+
+.stats__genre-count {
+  width: 24px;
+  text-align: right;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  color: var(--color-paper);
+}
+
+.stats__genre-bar {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--color-red);
+}
+
 .stats__best {
   display: flex;
   gap: 18px;
@@ -151,4 +195,8 @@
 
 .stats__rank:nth-child(1) .stats__place {
   color: var(--color-amber);
+}
+
+.stats__best .stub {
+  zoom: 0.8;
 }

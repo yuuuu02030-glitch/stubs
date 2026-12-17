@@ -54,6 +54,23 @@ function Stats({ stubs }) {
 
   const best = [...rated].sort((a, b) => b.rating - a.rating).slice(0, 3);
 
+  const genreCount = {};
+
+  filtered.forEach((s) => {
+    (s.tmdb?.genres ?? []).forEach((g) => {
+      genreCount[g] = (genreCount[g] ?? 0) + 1;
+    });
+  });
+
+  const genres = Object.entries(genreCount)
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count);
+
+  const topGenres = genres.slice(0, 5);
+  const otherCount = genres.slice(5).reduce((sum, g) => sum + g.count, 0);
+
+  const genreMax = genres[0]?.count ?? 1;
+
   return (
     <div className="stats">
       <div role="tablist" className="stats__year">
@@ -126,7 +143,44 @@ function Stats({ stubs }) {
           </div>
         </section>
 
-        <section className="stats__card stats__card--wide">
+        <section className="stats__card">
+          <h2 className="stats__heading">
+            GENRE<span>ジャンル</span>
+          </h2>
+          <ul className="stats__genres">
+            {topGenres.map((g) => (
+              <li key={g.name} className="stats__genre">
+                <span className="stats__genre-name" title={g.name}>
+                  {g.name}
+                </span>
+                <span className="stats__genre-track">
+                  <span
+                    className="stats__genre-bar"
+                    style={{ width: `${(g.count / genreMax) * 100}%` }}
+                  />
+                </span>
+                <span className="stats__genre-count">{g.count}</span>
+              </li>
+            ))}
+
+            {otherCount > 0 && (
+              <li className="stats__genre">
+                <span className="stats__genre-name">その他</span>
+                <span className="stats__genre-track">
+                  <span
+                    className="stats__genre-bar"
+                    style={{
+                      width: `${Math.min((otherCount / genreMax) * 100, 100)}%`,
+                    }}
+                  />
+                </span>
+                <span className="stats__genre-count">{otherCount}</span>
+              </li>
+            )}
+          </ul>
+        </section>
+
+        <section className="stats__card">
           <h2 className="stats__heading">BEST OF {year}</h2>
           <div className="stats__best">
             {best.map((stub, i) => (
