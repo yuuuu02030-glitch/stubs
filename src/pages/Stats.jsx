@@ -127,10 +127,7 @@ function Stats({ stubs }) {
         </section>
 
         <section className="stats__card stats__card--wide">
-          <h2 className="stats__heading">
-            BEST OF {year}
-            <span>ベスト3</span>
-          </h2>
+          <h2 className="stats__heading">BEST OF {year}</h2>
           <div className="stats__best">
             {best.map((stub, i) => (
               <div key={stub.id} className="stats__rank">
