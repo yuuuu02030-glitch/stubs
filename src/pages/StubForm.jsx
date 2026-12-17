@@ -97,6 +97,11 @@ function StubForm({ onAdd, stubs, onUpdate }) {
     });
   };
 
+  const handleClear = () => {
+    setSelected(null);
+    setTitle("");
+  };
+
   return (
     <div className="stub-form">
       <Link to={isEdit ? `/stubs/${id}` : "/"} className="stub-form__back">
@@ -136,42 +141,88 @@ function StubForm({ onAdd, stubs, onUpdate }) {
                 ))}
               </div>
             </fieldset>
-            <div className="stub-form__search">
-              <input
-                type="text"
-                placeholder="作品を検索"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              <button type="button" onClick={handleSearch}>
-                検索
-              </button>
+            <fieldset className="stub-form__field">
+              <legend className="stub-form__legend">
+                MOVIE<span className="stub-form__legend-sub">作品名</span>
+              </legend>
 
-              <ul className="stub-form__result">
-                {results.map((movie) => (
-                  <li key={movie.id}>
-                    <button type="button" onClick={() => handleSelect(movie)}>
-                      {movie.poster_path && (
-                        <img
-                          src={`https://image.tmdb.org/t/p/w92${movie.poster_path}`}
-                          alt=""
-                        />
-                      )}
-                      <p>{movie.title}</p>
-                      <p>{movie.release_date.slice(0, 4)}</p>
+              {selected ? (
+                <div className="stub-form__selected">
+                  {selected.poster_path && (
+                    <img
+                      src={`https://image.tmdb.org/t/p/w92${selected.poster_path}`}
+                      alt=""
+                    />
+                  )}
+                  <p>
+                    {title}（{selected.release_date?.slice(0, 4)}）
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    aria-label="選択を解除"
+                  >
+                    ×
+                  </button>
+                </div>
+              ) : (
+                <div className="stub-form__search">
+                  <div className="stub-form__search-bar">
+                    <input
+                      className="stub-form__search-input"
+                      type="text"
+                      placeholder="作品を検索"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                          e.preventDefault();
+                          handleSearch();
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="stub-form__search-button"
+                      onClick={handleSearch}
+                      aria-label="検索"
+                    >
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        aria-hidden="true"
+                      >
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+                      </svg>
                     </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Input
-              id="title"
-              label="TITLE"
-              required
-              sub="作品名"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
+                  </div>
+                  <ul className="stub-form__result">
+                    {results.map((movie) => (
+                      <li key={movie.id}>
+                        <button
+                          type="button"
+                          onClick={() => handleSelect(movie)}
+                        >
+                          {movie.poster_path && (
+                            <img
+                              src={`https://image.tmdb.org/t/p/w92${movie.poster_path}`}
+                              alt=""
+                            />
+                          )}
+                          <p>{movie.title}</p>
+                          <p>{movie.release_date?.slice(0, 4)}</p>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </fieldset>
 
             {isWatched && (
               <Input

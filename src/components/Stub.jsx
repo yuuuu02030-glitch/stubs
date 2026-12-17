@@ -6,6 +6,8 @@ function Stub({ stub, number, onWatched }) {
 
   const rating = stub.rating ?? 0;
 
+  const enTitle = stub.tmdb?.original_title ?? stub.title_en;
+
   return (
     <article className={`stub stub--${stub.status}`}>
       {stub.tmdb?.poster_path ? (
@@ -25,7 +27,7 @@ function Stub({ stub, number, onWatched }) {
             {stub.title}
           </Link>
         </h2>
-        {stub.title_en && <p className="stub__title-en">{stub.title_en}</p>}
+        {enTitle && <p className="stub__title-en">{enTitle}</p>}
         {isWatched && (
           <p className="stub__rating" aria-label={`5点中${rating}点`}>
             {"★".repeat(rating)}
