@@ -204,3 +204,40 @@
 .stats > .tmdb-credit {
   margin-top: 42px;
 }
+
+@media (max-width: 767px) {
+  .stats {
+    padding: 0 20px;
+  }
+
+  .stats__grid {
+    grid-template-columns: 100%;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .stats__chart {
+    gap: 6px;
+  }
+
+  .stats__label {
+    white-space: nowrap;
+  }
+
+  .stats__label,
+  .stats__count {
+    font-size: 10px;
+  }
+
+  .stats__best {
+    flex-direction: column;
+  }
+
+  .stats__best .stub {
+    zoom: 1;
+  }
+
+  .stats > .tmdb-credit {
+    display: none;
+  }
+}
