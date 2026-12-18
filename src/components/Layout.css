@@ -74,6 +74,10 @@
   cursor: pointer;
 }
 
+.nav .tmdb-credit {
+  display: none;
+}
+
 @media (max-width: 767px) {
   .header {
     padding: 24px 20px;
@@ -97,6 +101,18 @@
 
   .nav {
     display: none;
+  }
+
+  .nav__link {
+    font-size: 50px;
+  }
+
+  .nav__sub {
+    font-size: 20px;
+  }
+
+  .nav__logout {
+    font-size: 30px;
   }
 
   .header__menu,
@@ -127,5 +143,22 @@
     border: none;
     color: inherit;
     cursor: pointer;
+  }
+
+  .nav .tmdb-credit {
+    display: flex;
+    margin-bottom: 60px;
+    padding: 0 36px;
+    text-align: center;
+  }
+
+  .nav .tmdb-credit {
+    display: flex;
+    position: absolute;
+    bottom: 60px;
+    left: 36px;
+    right: 36px;
+    padding: 0 20px;
+    text-align: center;
   }
 }

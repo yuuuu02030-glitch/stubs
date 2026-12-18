@@ -1,6 +1,7 @@
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import Logo from "./Logo";
+import TmdbCredit from "./TmdbCredit";
 import "./Layout.css";
 
 function Layout() {
@@ -78,6 +79,7 @@ function Layout() {
           <button type="button" className="nav__link nav__logout">
             LOGOUT<span className="nav__sub">ログアウト</span>
           </button>
+          <TmdbCredit />
         </nav>
       </header>
 
