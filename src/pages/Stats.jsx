@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Tab from "../components/Tab";
 import Stub from "../components/Stub";
+import TmdbCredit from "../components/TmdbCredit";
 import { getStubNumber } from "../utils/getStubNumber";
 import "./Stats.css";
 
@@ -192,6 +193,8 @@ function Stats({ stubs }) {
           </div>
         </section>
       </div>
+
+      <TmdbCredit />
     </div>
   );
 }

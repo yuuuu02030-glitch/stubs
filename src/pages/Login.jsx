@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
 import Input from "../components/Input";
 import Button from "../components/Button";
+import TmdbCredit from "../components/TmdbCredit";
 import "./Login.css";
 
 function Login() {
@@ -61,6 +62,8 @@ function Login() {
           <p className="login__welcome">WELCOME</p>
         </div>
       </section>
+
+      <TmdbCredit />
 
       <div className="login__seats" aria-hidden="true">
         {Array.from({ length: 40 }).map((_, i) => (

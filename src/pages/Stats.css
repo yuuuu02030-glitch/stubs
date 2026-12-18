@@ -200,3 +200,7 @@
 .stats__best .stub {
   zoom: 0.8;
 }
+
+.stats > .tmdb-credit {
+  margin-top: 42px;
+}
