@@ -247,3 +247,27 @@
   aspect-ratio: 2 / 3;
   object-fit: cover;
 }
+
+@media (max-width: 767px) {
+  .stub-form {
+    padding: 0 20px;
+  }
+
+  .stub-form__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stub-form__status {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+
+  .stub-form__status-sub {
+    font-size: 10px;
+  }
+
+  .stub-form__preview {
+    display: none;
+    white-space: nowrap;
+  }
+}
