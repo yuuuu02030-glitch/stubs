@@ -1,8 +1,10 @@
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
+import { useState } from "react";
 import Logo from "./Logo";
 import "./Layout.css";
 
 function Layout() {
+  const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === "/";
 
@@ -12,13 +14,54 @@ function Layout() {
         <Link to="/" aria-label="一覧へ" className="header__logo">
           <Logo size={isHome ? "large" : "small"} />
         </Link>
-        <nav className="nav">
+        <button
+          type="button"
+          className="header__menu"
+          aria-label="メニューを開く"
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(true)}
+        >
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <nav className={isOpen ? "nav nav--open" : "nav"}>
+          <button
+            type="button"
+            className="nav__close"
+            aria-label="メニューを閉じる"
+            onClick={() => setIsOpen(false)}
+          >
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="5" x2="19" y2="19" />
+              <line x1="19" y1="5" x2="5" y2="19" />
+            </svg>
+          </button>
           <NavLink
             to="/"
             end
             className={({ isActive }) =>
               isActive ? "nav__link nav__link--active" : "nav__link"
             }
+            onClick={() => setIsOpen(false)}
           >
             LOG<span className="nav__sub">一覧</span>
           </NavLink>
@@ -28,6 +71,7 @@ function Layout() {
             className={({ isActive }) =>
               isActive ? "nav__link nav__link--active" : "nav__link"
             }
+            onClick={() => setIsOpen(false)}
           >
             STATS<span className="nav__sub">記録</span>
           </NavLink>

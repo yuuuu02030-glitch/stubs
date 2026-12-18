@@ -21,6 +21,11 @@
   justify-self: end;
 }
 
+.header__menu,
+.nav__close {
+  display: none;
+}
+
 .nav {
   display: flex;
   gap: 48px;
@@ -67,4 +72,60 @@
   background: none;
   border: none;
   cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .header {
+    padding: 24px 20px;
+  }
+
+  .header__menu {
+    display: block;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .header--large .header__menu {
+    justify-self: end;
+  }
+
+  .header--large .nav {
+    justify-self: auto;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .header__menu,
+  .nav__close {
+    padding: 0;
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav--open {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+    background: var(--color-navy);
+    z-index: 100;
+  }
+
+  .nav__close {
+    display: block;
+    position: fixed;
+    top: 24px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+  }
 }

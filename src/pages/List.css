@@ -132,3 +132,70 @@
   background: #4f0c10;
   border-radius: 6px;
 }
+
+@media (max-width: 767px) {
+  .list {
+    padding: 0 20px 80px;
+  }
+
+  .list__toolbar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .list__tabs {
+    width: 100%;
+  }
+
+  .list__sort {
+    margin-left: 0;
+  }
+
+  .list__add {
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+  }
+
+  .list__add button {
+    width: 100%;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+  }
+
+  .list__no-stub-label {
+    font-size: 48px;
+  }
+
+  .list__no-stub-sub {
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .list__no-stub-sub span {
+    display: inline-block;
+  }
+
+  .list__seats {
+    zoom: 0.6;
+  }
+
+  .list__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .list__grid > .stub:nth-child(3n + 1) {
+    transform: none;
+  }
+
+  .list__grid > .stub:nth-child(3n + 2) {
+    transform: none;
+  }
+
+  .list__grid > .stub:nth-child(3n) {
+    transform: none;
+  }
+}

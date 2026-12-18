@@ -36,3 +36,9 @@
   font-family: var(--font-mono);
   font-size: 13px;
 }
+
+@media (max-width: 767px) {
+  .tab__sub {
+    white-space: nowrap;
+  }
+}

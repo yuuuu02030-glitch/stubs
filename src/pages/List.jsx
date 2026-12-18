@@ -65,9 +65,11 @@ function List({ stubs, onUpdate }) {
                 <span className="list__movie-length-sub">MOVIES</span>
               </p>
             </div>
-            <Button sub="登録" onClick={handleClick}>
-              + ADD STUB
-            </Button>
+            <div className="list__add">
+              <Button sub="登録" onClick={handleClick}>
+                + ADD STUB
+              </Button>
+            </div>
           </>
         )}
       </div>
@@ -78,7 +80,7 @@ function List({ stubs, onUpdate }) {
           <p className="list__no-stub-sub">まだ作品の登録がありません</p>
           <p className="list__no-stub-sub">
             {tab === "watched" ? "最初に観た映画" : "これから観たい映画"}
-            を登録して、1枚目の半券を発行しましょう
+            を登録して、<span>1枚目の半券を発行しましょう</span>
           </p>
           <div className="list__seats" aria-hidden="true">
             {Array.from({ length: 7 }).map((_, i) => (
