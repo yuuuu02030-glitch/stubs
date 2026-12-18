@@ -221,3 +221,64 @@
   font-size: 12px;
   letter-spacing: 0.2em;
 }
+
+@media (max-width: 767px) {
+  .detail {
+    padding: 0 20px 24px;
+  }
+
+  .detail__detail {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .detail__poster {
+    width: 300px;
+  }
+
+  .detail__ticket {
+    width: 100%;
+    min-height: auto;
+    flex-direction: column;
+    mask:
+      radial-gradient(circle 10px at left 0 bottom 100px, #0000 98%, #000)
+        left / 51% 100% no-repeat,
+      radial-gradient(circle 10px at right 0 bottom 100px, #0000 98%, #000)
+        right / 51% 100% no-repeat;
+  }
+
+  .detail__main {
+    padding: 24px 20px;
+  }
+
+  .detail__title {
+    font-size: 30px;
+  }
+
+  .detail__title-sub {
+    flex-wrap: wrap;
+    font-size: 16px;
+  }
+
+  .detail__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .detail__side {
+    flex-direction: column;
+    gap: 0;
+    width: auto;
+    height: 100px;
+    margin: 0 15px;
+    border-left: none;
+    border-top: 2px dashed var(--color-perforation);
+    writing-mode: horizontal-tb;
+  }
+
+  .detail__number {
+    font-size: 36px;
+  }
+}
