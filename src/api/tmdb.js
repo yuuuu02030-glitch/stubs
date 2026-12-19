@@ -1,29 +1,22 @@
-const BASE_URL = "https://api.themoviedb.org/3";
-
-const options = {
-  headers: {
-    Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-  },
-};
-
 export async function searchMovies(query) {
-  const res = await fetch(
-    `${BASE_URL}/search/movie?query=${encodeURIComponent(query)}&language=ja-JP`,
-    options,
-  );
+  const params = new URLSearchParams({
+    path: "/search/movie",
+    query: query,
+    language: "ja-JP",
+  });
 
-  if (!res.ok) {
-    throw new Error("検索に失敗しました");
-  }
+  const res = await fetch(`/api/tmdb?${params}`);
 
-  const data = await res.json();
-  return data.results;
+  return res.json();
 }
 
-export async function getMovieDetails(id, lang) {
-  const res = await fetch(`${BASE_URL}/movie/${id}?language=${lang}`, options);
+export async function getMovieDetails(id, language) {
+  const params = new URLSearchParams({
+    path: `/movie/${id}`,
+    language: language,
+  });
 
-  if (!res.ok) throw new Error("取得に失敗しました");
+  const res = await fetch(`/api/tmdb?${params}`);
 
-  return await res.json();
+  return res.json();
 }

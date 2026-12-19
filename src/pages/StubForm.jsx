@@ -43,7 +43,7 @@ function StubForm({ onAdd, stubs, onUpdate }) {
   async function handleSearch() {
     if (query.trim() === "") return;
     const movies = await searchMovies(query);
-    setResults(movies);
+    setResults(movies.results);
   }
 
   const data = {
