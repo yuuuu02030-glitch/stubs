@@ -17,3 +17,14 @@ html,
 body {
   overscroll-behavior: none;
 }
+
+@media (max-width: 767px) {
+  html,
+  body {
+    overscroll-behavior: auto;
+  }
+
+  html {
+    background: var(--color-bg-top);
+  }
+}
