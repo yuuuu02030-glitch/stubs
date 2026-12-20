@@ -81,28 +81,23 @@
   border-top: 1px dashed var(--color-placeholder);
 }
 
+.login__sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+  gap: 8px;
+  font-family: var(--font-kaku);
+  color: var(--color-ink);
+  font-size: 14px;
+}
+
 .login__form {
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.login__signup {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-kaku);
-  font-size: 14px;
-  color: var(--color-brown);
-}
-
-.login__signup-link {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: var(--color-red);
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 .login__side {

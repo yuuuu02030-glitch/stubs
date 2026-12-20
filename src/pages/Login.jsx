@@ -1,4 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { supabase } from "../lib/supabase";
 import Logo from "../components/Logo";
 import Input from "../components/Input";
 import Button from "../components/Button";
@@ -6,16 +7,31 @@ import TmdbCredit from "../components/TmdbCredit";
 import "./Login.css";
 
 function Login() {
-  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
 
-  const handleClick = () => {
-    navigate("/");
+  const handleGuest = async () => {
+    const { error } = await supabase.auth.signInAnonymously();
+
+    if (error) {
+      alert("ゲストでログインできませんでした");
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    navigate("/");
+    const { error } = await supabase.auth.signInWithOtp({
+      email: email,
+      options: { emailRedirectTo: window.location.origin },
+    });
+
+    if (error) {
+      alert("メールを送れませんでした");
+      return;
+    }
+
+    setSent(true);
   };
 
   return (
@@ -26,36 +42,34 @@ function Login() {
         <div className="login__main">
           <p className="login__label">ADMIT ONE・WELCOME</p>
 
-          <button type="button" className="login__guest" onClick={handleClick}>
+          <button type="button" className="login__guest" onClick={handleGuest}>
             START AS GUEST<span>登録なしで、すぐに始められます</span>
           </button>
 
           <p className="login__or">OR</p>
 
-          <form onSubmit={handleSubmit} className="login__form">
-            <Input
-              id="email"
-              label="E-MAIL"
-              type="email"
-              placeholder="you@example.com"
-            />
-            <Input
-              id="password"
-              label="PASSWORD"
-              type="password"
-              placeholder="••••••••"
-            />
-            <Button type="submit" variant="danger">
-              LOGIN
-            </Button>
-          </form>
+          {sent ? (
+            <p className="login__sent">
+              {email}にログイン用のリンクを送りました。
+              <span>メールを確認してください。</span>
+            </p>
+          ) : (
+            <form onSubmit={handleSubmit} className="login__form">
+              <Input
+                id="email"
+                label="E-MAIL"
+                type="email"
+                placeholder="you@example.com"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
 
-          <p className="login__signup">
-            アカウントをお持ちでない方
-            <button type="button" className="login__signup-link">
-              新規登録
-            </button>
-          </p>
+              <Button type="submit" variant="danger" sub="リンクを送る">
+                SEND LINK
+              </Button>
+            </form>
+          )}
         </div>
 
         <div className="login__side">
