@@ -1,17 +1,23 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { supabase } from "./lib/supabase";
+import {
+  fetchStubs,
+  createStub,
+  updateStub as updateStubApi,
+  deleteStub as deleteStubApi,
+} from "./api/stubs";
 import Login from "./pages/Login";
 import Detail from "./pages/Detail";
 import List from "./pages/List";
 import Stats from "./pages/Stats";
 import StubForm from "./pages/StubForm";
 import Layout from "./components/Layout";
-import { sampleStubs } from "./data/sampleStubs";
 
 function App() {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [stubs, setStubs] = useState([]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -21,32 +27,38 @@ function App() {
 
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
+      if (!session) setStubs([]);
     });
 
     return () => data.subscription.unsubscribe();
   }, []);
 
-  const [stubs, setStubs] = useState(() => {
-    const saved = localStorage.getItem("stubs");
-    return saved ? JSON.parse(saved) : sampleStubs;
-  });
-
-  const addStub = (newStub) => {
-    const stubWithId = { id: crypto.randomUUID(), ...newStub };
-    setStubs([...stubs, stubWithId]);
-  };
-
-  const deleteStub = (id) => {
-    setStubs(stubs.filter((s) => s.id !== id));
-  };
-
-  const updateStub = (id, changes) => {
-    setStubs(stubs.map((s) => (s.id === id ? { ...s, ...changes } : s)));
-  };
+  const userId = session?.user.id;
 
   useEffect(() => {
-    localStorage.setItem("stubs", JSON.stringify(stubs));
-  }, [stubs]);
+    if (!userId) {
+      return;
+    }
+
+    fetchStubs()
+      .then(setStubs)
+      .catch((error) => alert(error.message));
+  }, [userId]);
+
+  const addStub = async (newStub) => {
+    const created = await createStub(newStub);
+    setStubs((prev) => [...prev, created]);
+  };
+
+  const deleteStub = async (id) => {
+    await deleteStubApi(id);
+    setStubs((prev) => prev.filter((s) => s.id !== id));
+  };
+
+  const updateStub = async (id, changes) => {
+    const updated = await updateStubApi(id, changes);
+    setStubs((prev) => prev.map((s) => (s.id === id ? updated : s)));
+  };
 
   if (loading) return null;
 
