@@ -1,5 +1,6 @@
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
 import { useState } from "react";
+import { supabase } from "../lib/supabase";
 import Logo from "./Logo";
 import TmdbCredit from "./TmdbCredit";
 import "./Layout.css";
@@ -8,6 +9,21 @@ function Layout() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === "/";
+
+  const handleLogout = async () => {
+    const { data } = await supabase.auth.getSession();
+    const isGuest = data.session?.user.is_anonymous;
+
+    if (
+      isGuest &&
+      !window.confirm("ゲストのデータは消えます。ログアウトしますか？")
+    ) {
+      return;
+    }
+
+    setIsOpen(false);
+    await supabase.auth.signOut();
+  };
 
   return (
     <>
@@ -76,7 +92,11 @@ function Layout() {
           >
             STATS<span className="nav__sub">記録</span>
           </NavLink>
-          <button type="button" className="nav__link nav__logout">
+          <button
+            type="button"
+            className="nav__link nav__logout"
+            onClick={handleLogout}
+          >
             LOGOUT<span className="nav__sub">ログアウト</span>
           </button>
           <TmdbCredit />
