@@ -78,6 +78,24 @@
   display: none;
 }
 
+@media (min-width: 768px) and (max-width: 1100px) {
+  .header--large {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .header--large .header__logo {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  .header--large .nav {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
 @media (max-width: 767px) {
   .header {
     padding: 24px 20px;

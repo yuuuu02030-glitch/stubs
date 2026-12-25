@@ -31,6 +31,10 @@
   border-radius: 12px;
 }
 
+.stats__label {
+  white-space: nowrap;
+}
+
 .stats__heading {
   display: flex;
   align-items: baseline;
@@ -118,6 +122,7 @@
 
 .stats__bar {
   width: 100%;
+  max-width: 36px;
   background: linear-gradient(var(--color-amber), #d98c33);
   border-radius: 4px 4px 0 0;
 }
@@ -177,6 +182,7 @@
 
 .stats__best {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
 }
 
@@ -198,11 +204,17 @@
 }
 
 .stats__best .stub {
-  zoom: 0.8;
+  zoom: 0.7;
 }
 
 .stats > .tmdb-credit {
   margin-top: 42px;
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .stats__grid {
+    grid-template-columns: 100%;
+  }
 }
 
 @media (max-width: 767px) {
@@ -218,10 +230,6 @@
 
   .stats__chart {
     gap: 6px;
-  }
-
-  .stats__label {
-    white-space: nowrap;
   }
 
   .stats__label,

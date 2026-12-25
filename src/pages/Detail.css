@@ -10,6 +10,7 @@
 
 .detail__poster {
   display: block;
+  flex-shrink: 0;
   width: 340px;
   aspect-ratio: 2 / 3;
   object-fit: cover;
@@ -67,7 +68,9 @@
   display: flex;
   position: relative;
   gap: 16px;
-  width: 900px;
+  flex: 1;
+  min-width: 0;
+  max-width: 900px;
   min-height: 510px;
   background: var(--color-paper);
   border-radius: 10px;
@@ -131,7 +134,8 @@
 
 .detail__meta {
   display: flex;
-  gap: 56px;
+  flex-wrap: wrap;
+  gap: 24px 48px;
   padding-bottom: 16px;
   margin-bottom: 16px;
   border-bottom: 2px dashed var(--color-perforation);
@@ -147,6 +151,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.25em;
@@ -220,6 +225,23 @@
   color: var(--color-brown);
   font-size: 12px;
   letter-spacing: 0.2em;
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .detail__detail {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .detail__poster {
+    width: 280px;
+  }
+
+  .detail__ticket {
+    width: 100%;
+    max-width: none;
+  }
 }
 
 @media (max-width: 767px) {
