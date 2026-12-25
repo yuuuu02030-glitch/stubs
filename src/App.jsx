@@ -18,6 +18,7 @@ function App() {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
   const [stubs, setStubs] = useState([]);
+  const [loadedUserId, setLoadedUserId] = useState(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -27,7 +28,10 @@ function App() {
 
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
-      if (!session) setStubs([]);
+      if (!session) {
+        setStubs([]);
+        setLoadedUserId(null);
+      }
     });
 
     return () => data.subscription.unsubscribe();
@@ -36,12 +40,13 @@ function App() {
   const userId = session?.user.id;
 
   useEffect(() => {
-    if (!userId) {
-      return;
-    }
+    if (!userId) return;
 
     fetchStubs()
-      .then(setStubs)
+      .then((data) => {
+        setStubs(data);
+        setLoadedUserId(userId);
+      })
       .catch((error) => alert(error.message));
   }, [userId]);
 
@@ -60,7 +65,7 @@ function App() {
     setStubs((prev) => prev.map((s) => (s.id === id ? updated : s)));
   };
 
-  if (loading) return null;
+  if (loading || (userId && loadedUserId !== userId)) return null;
 
   return (
     <BrowserRouter>

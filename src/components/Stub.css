@@ -142,9 +142,9 @@
     width: 100%;
     height: 150px;
     mask:
-      radial-gradient(circle 10px at right 71px top 0, #0000 98%, #000) top /
+      radial-gradient(circle 10px at right 72px top 0, #0000 98%, #000) top /
         100% 51% no-repeat,
-      radial-gradient(circle 10px at right 71px bottom 0, #0000 98%, #000)
+      radial-gradient(circle 10px at right 72px bottom 0, #0000 98%, #000)
         bottom / 100% 51% no-repeat;
   }
 

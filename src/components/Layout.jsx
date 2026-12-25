@@ -1,5 +1,5 @@
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import Logo from "./Logo";
 import TmdbCredit from "./TmdbCredit";
@@ -7,6 +7,14 @@ import "./Layout.css";
 
 function Layout() {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
   const location = useLocation();
   const isHome = location.pathname === "/";
 
