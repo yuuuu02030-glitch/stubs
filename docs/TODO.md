@@ -2,14 +2,14 @@
 
 ## Supabase + ログイン
 
-- [ ] 1. Supabase のプロジェクトを作る / stubs テーブルを作る
-- [ ] 2. RLS を設定する（自分のデータだけ見られる）
-- [ ] 3. アプリに Supabase をつなぐ（src/lib/supabase.js）
-- [ ] 4. ログイン：START AS GUEST（匿名ログイン）/ メールログイン
-- [ ] 5. 半券の保存先を localStorage → Supabase に切り替える
-- [ ] 6. ゲストで始めたらサンプルデータを入れる
-- [ ] 7. LOGOUT（ゲストは「データが消えます」の確認を出す）
-- [ ] 8. Vercel に環境変数を設定 / README を仕上げる
+- [×] 1. Supabase のプロジェクトを作る / stubs テーブルを作る
+- [×] 2. RLS を設定する（自分のデータだけ見られる）
+- [×] 3. アプリに Supabase をつなぐ（src/lib/supabase.js）
+- [×] 4. ログイン：START AS GUEST（匿名ログイン）/ メールログイン
+- [×] 5. 半券の保存先を localStorage → Supabase に切り替える
+- [×] 6. ゲストで始めたらサンプルデータを入れる
+- [×] 7. LOGOUT（ゲストは「データが消えます」の確認を出す）
+- [×] 8. Vercel に環境変数を設定 / README を仕上げる
 
 ## 細かい修正
 
